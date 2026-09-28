@@ -49,22 +49,41 @@ declare(strict_types=1);
 			if ($data !== false)
 			{
 				$data = json_decode($data, true);
-			
-				$temp = floatval($data["Temperatur"]);
-				$this->SetValue("Temperature", $temp);
-				$humidity = intval($data["Luftfeuchtigkeit"]);
-				$this->SetValue("Humidity", $humidity);
 
-				$this->SetValue("AirQualityIndex", intval($data["Luftqualitaet-Index"]));
-
-				$this->SetValue("CO2", intval($data["CO2"]));
-
-				//$this->SetValue("DuePoint", 'WSENS_CalculateDuePoint(' . $this->InstanceID . ', $humidity, $temp );');
-				$this->SetValue("DuePoint", $this->CalculateDuePoint( $humidity, $temp ));
-				$this->SetValue("MoldRisk", $this->CalculateMoldRisk( $humidity, $temp ));
+				$temp = false;
+				if (array_key_exists('Temperatur', $data))
+				{
+					$temp = floatval($data["Temperatur"]);
+					$this->SetValue("Temperature", $temp);
+				}
 				
+				$humidity = false;
+				if (array_key_exists('Luftfeuchtigkeit', $data))
+				{
+					$humidity = intval($data["Luftfeuchtigkeit"]);
+					$this->SetValue("Humidity", $humidity);
+				}
+				
+				if (array_key_exists('Luftqualitaet-Index', $data))
+				{
+					$this->SetValue("AirQualityIndex", intval($data["Luftqualitaet-Index"]));
+				}
 
-				$this->SetValue("WhiteLightIntensity", intval($data["Intensitaet-Weiss"]));
+				if (array_key_exists('CO2', $data))
+				{
+					$this->SetValue('CO2', intval($data['CO2']));
+				}
+				
+				if (array_key_exists('Intensitaet-Weiss', $data))
+				{
+					$this->SetValue('WhiteLightIntensity', intval($data['Intensitaet-Weiss']));
+				}
+			
+				if ($temp and $humidity)
+				{
+					$this->SetValue("DuePoint", $this->CalculateDuePoint( $humidity, $temp ));
+					$this->SetValue("MoldRisk", $this->CalculateMoldRisk( $humidity, $temp ));
+				}
 
 				$this->SetStatus(102);
 			}
