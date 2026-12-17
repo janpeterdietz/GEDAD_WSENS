@@ -1,9 +1,11 @@
 {
-    "translations": {
-        "de": {
-            "Update Interval": "Akutualisierungsintervall",
-            "seconds": "Sekunden",
-            "IP address": "IP Adresse"
-        }
+  "translations": {
+    "de": {
+      "Update Interval": "Aktualisierungsintervall",
+      "seconds": "Sekunden",
+      "IP address": "IP-Adresse",
+      "Sensor active": "Sensor aktiv",
+      "Sensor sends no data": "Sensor sendet keine Daten"
     }
+  }
 }
